@@ -215,7 +215,7 @@ vec4 gradient_color(vec2 coords) {
     }
 
     vec4 result2 = color_mix(color_from2, color_to2, frac);
-    return mix(result, result2, gradient_lerp);
+    return mix(result2, result, gradient_lerp);
 }
 
 float niri_rounding_alpha(vec2 coords, vec2 size, vec4 corner_radius);
