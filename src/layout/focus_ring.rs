@@ -119,10 +119,12 @@ impl FocusRing {
             .map(|p| (p.from, p.to))
             .unwrap_or_default();
 
-        self.previous_gradient = Some(GradientPrevious {
-            from: gradient.from,
-            to: gradient.to,
-        });
+        if fade_lerp < 0.0 || fade_lerp >= 1.0 {
+            self.previous_gradient = Some(GradientPrevious {
+                from: gradient.from,
+                to: gradient.to,
+            });
+        }
 
         let full_rect = Rectangle::new(Point::from((-width, -width)), self.full_size);
         let gradient_area = match gradient.relative_to {
