@@ -198,24 +198,22 @@ vec4 color_mix(vec4 color1, vec4 color2, float color_ratio) {
 
 vec4 gradient_color(vec2 coords) {
     coords = coords + grad_offset;
-
     if ((grad_vec.x < 0.0 && 0.0 <= grad_vec.y) || (0.0 <= grad_vec.x && grad_vec.y < 0.0))
         coords.x -= grad_width;
-
     float frac = dot(coords, grad_vec) / dot(grad_vec, grad_vec);
 
     if (grad_vec.y < 0.0)
         frac += 1.0;
-
     frac = clamp(frac, 0.0, 1.0);
-    vec4 result = color_mix(color_from, color_to, frac);
 
     if (gradient_lerp < 0.0) {
-        return result;
+        return color_mix(color_from, color_to, frac);
     }
 
-    vec4 result2 = color_mix(color_from2, color_to2, frac);
-    return mix(result2, result, gradient_lerp);
+    vec4 blended_from = mix(color_from2, color_from, gradient_lerp);
+    vec4 blended_to = mix(color_to2, color_to, gradient_lerp);
+
+    return color_mix(blended_from, blended_to, frac);
 }
 
 float niri_rounding_alpha(vec2 coords, vec2 size, vec4 corner_radius);

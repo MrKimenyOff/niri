@@ -108,10 +108,14 @@ impl FocusRing {
         // Set the defaults for solid color + rounded corners.
         let gradient = gradient.unwrap_or_else(|| Gradient::from(color));
 
-        let fade_lerp = fade_anim
+        let mut fade_lerp = fade_anim
             .filter(|a| !a.is_done())
             .map(|a| a.value() as f32)
             .unwrap_or(-1.);
+
+        if std::env::var("NIRI_DISABLE_FADES").is_ok() {
+            fade_lerp = -1.0;
+        }
 
         let (color_from2, color_to2) = self
             .previous_gradient
